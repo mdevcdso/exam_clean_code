@@ -2,7 +2,8 @@ export function calculateSumDiceScore(diceRolls) {
     let totalScore = 0;
 
     for (const DICE of diceRolls) {
-        let maxOccurrenceCount = 0;
+        const occurrenceCounts = [];
+        
         for (const DICE_VALUE of DICE) {
             let occurrenceAccumulator = 0;
             for (const COMPARISON_DICE_VALUE of DICE) {
@@ -10,15 +11,21 @@ export function calculateSumDiceScore(diceRolls) {
                     occurrenceAccumulator++;
                 }
             }
-            if (occurrenceAccumulator > maxOccurrenceCount) {
-                maxOccurrenceCount = occurrenceAccumulator;
+            if (!occurrenceCounts.includes(occurrenceAccumulator)) {
+                occurrenceCounts.push(occurrenceAccumulator);
             }
         }
+        
+        const maxOccurrenceCount = occurrenceCounts.sort((a, b) => b - a)[0];
+        const hasThreeOfKind = occurrenceCounts.includes(3);
+        const hasPair = occurrenceCounts.includes(2);
         
         if (maxOccurrenceCount === 5) {
             totalScore += 50;
         } else if (maxOccurrenceCount === 4) {
             totalScore += 35;
+        } else if (hasThreeOfKind && hasPair) {
+            totalScore += 30;
         } else if (maxOccurrenceCount === 3) {
             totalScore += 28;
         } else {
