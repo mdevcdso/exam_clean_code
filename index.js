@@ -1,14 +1,23 @@
 export function calculateSumDiceScore(diceRolls) {
-    const dice = diceRolls[0];
-    const diceCount = {};
+    const DICE = diceRolls[0];
+    let maxOccurrenceCount = 0;
 
-    for (const value of dice) {
-        diceCount[value] = (diceCount[value] || 0) + 1;
+    for (const DICE_VALUE of DICE) {
+        let occurrenceAccumulator = 0;
+        for (const COMPARE_DICE_VALUE of DICE) {
+            if (DICE_VALUE === COMPARE_DICE_VALUE) {
+                occurrenceAccumulator++;
+            }
+        }
+        if (occurrenceAccumulator > maxOccurrenceCount) {
+            maxOccurrenceCount = occurrenceAccumulator;
+        }
     }
     
-    const counts = Object.values(diceCount);
-    
-    if (counts.includes(4)) {
+    if (maxOccurrenceCount === 5) {
+        return 50;
+    }
+    if (maxOccurrenceCount === 4) {
         return 35;
     }
     return 28;
