@@ -1,0 +1,23 @@
+{
+  "name": "exam_clean_code",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/mdevcdso/exam_clean_code#readme",
+  "bugs": {
+    "url": "https://github.com/mdevcdso/exam_clean_code/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdevcdso/exam_clean_code.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "vitest": "^3.2.4"
+  }
+}
