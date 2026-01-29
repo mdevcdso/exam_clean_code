@@ -19,8 +19,14 @@ export function calculateSumDiceScore(diceRolls) {
             totalScore += 50;
         } else if (maxOccurrenceCount === 4) {
             totalScore += 35;
-        } else {
+        } else if (maxOccurrenceCount === 3) {
             totalScore += 28;
+        } else {
+            let diceSum = 0;
+            for (const DICE_VALUE of DICE) {
+                diceSum += DICE_VALUE;
+            }
+            totalScore += diceSum;
         }
     }
 
